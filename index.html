@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#FA1428" />
+  <title>Vaibhav Bhagat — Marketing & Strategy Portfolio</title>
+
+  <!-- Hand-lettered display + crisp organic sans-serif -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Patrick+Hand&family=Space+Grotesk:wght@400;500;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body class="state-hero">
+  <!-- Hidden SVG filters for authentic frame-by-frame line-boil ink jitter -->
+  <svg class="svg-defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <filter id="boil-0" x="-10%" y="-10%" width="120%" height="120%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="2" seed="1" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.9" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+      <filter id="boil-1" x="-10%" y="-10%" width="120%" height="120%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.028" numOctaves="2" seed="7" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.1" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+      <filter id="boil-2" x="-10%" y="-10%" width="120%" height="120%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.023" numOctaves="2" seed="19" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.8" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- Fullscreen Interactive Hero Stage -->
+  <main id="hero-stage" class="hero-stage" aria-label="Interactive portfolio hero stage">
+    <!-- DPR-scaled physics, scratch tile reveal, avatar, and halftone trail canvas -->
+    <canvas id="hero-canvas" aria-hidden="true"></canvas>
+
+    <!-- Accessible Hero Header & Hand-drawn Labels -->
+    <header class="hero-header boil">
+      <div class="hero-title-wrap">
+        <p id="hero-kicker" class="hero-kicker">WHO AM I ?</p>
+        <h1 class="hero-name">
+          <span id="hero-first-name">VAIBHAV</span>
+          <span id="hero-last-name">BHAGAT</span>
+        </h1>
+      </div>
+
+      <!-- Hand-drawn ME -> arrow pointing toward the center avatar -->
+      <div class="me-callout" aria-hidden="true">
+        <span id="hero-me-label" class="me-label">ME</span>
+        <svg class="me-arrow" viewBox="0 0 110 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path
+            d="M8 22 C 34 6, 68 8, 96 34"
+            stroke="#000000"
+            stroke-width="4.5"
+            stroke-linecap="round"
+          />
+          <path
+            d="M78 36 L98 36 L92 16"
+            stroke="#000000"
+            stroke-width="4.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </div>
+    </header>
+
+    <!-- Accessible transparent hit button centered over the canvas avatar for keyboard/screen readers -->
+    <button
+      id="avatar-a11y-handle"
+      class="avatar-a11y-handle"
+      type="button"
+      aria-label="Cartoon avatar head. Drag to pull with spring physics, or press Space to bounce."
+    ></button>
+
+    <!-- Bottom Stippled Maroon Micro-Guides: DRAG and GRAB -->
+    <div class="micro-guides" aria-hidden="true">
+      <div class="guide guide-drag boil">
+        <svg class="guide-svg" viewBox="0 0 130 92" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- dashed curved trail -->
+          <path
+            d="M18 66 Q 48 16 82 32"
+            stroke="#7B0712"
+            stroke-width="3.2"
+            stroke-dasharray="5 6"
+            stroke-linecap="round"
+          />
+          <!-- cursor arrow being dragged -->
+          <path
+            d="M84 20 L92 48 L99 37 L112 37 Z"
+            fill="#7B0712"
+            stroke="#7B0712"
+            stroke-width="2"
+            stroke-linejoin="round"
+          />
+          <!-- stippled stick figure -->
+          <g class="guide-bob">
+            <circle cx="38" cy="36" r="10" stroke="#7B0712" stroke-width="3.4" stroke-dasharray="2 2.2" />
+            <circle cx="35" cy="34" r="1.4" fill="#7B0712" />
+            <circle cx="41" cy="34" r="1.4" fill="#7B0712" />
+            <path d="M38 46 L34 66" stroke="#7B0712" stroke-width="3.4" stroke-linecap="round" />
+            <path d="M36 52 L60 44 L80 34" stroke="#7B0712" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M36 52 L22 58" stroke="#7B0712" stroke-width="3.2" stroke-linecap="round" />
+            <path d="M34 66 L24 84" stroke="#7B0712" stroke-width="3.2" stroke-linecap="round" />
+            <path d="M34 66 L47 84" stroke="#7B0712" stroke-width="3.2" stroke-linecap="round" />
+          </g>
+        </svg>
+        <span class="guide-label">DRAG</span>
+      </div>
+
+      <div class="guide guide-grab boil">
+        <svg class="guide-svg" viewBox="0 0 130 92" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- stippled stick figure holding a little round head -->
+          <g class="guide-bob-alt">
+            <!-- little head held up -->
+            <circle cx="80" cy="30" r="12" stroke="#7B0712" stroke-width="3.2" stroke-dasharray="2.4 2.4" />
+            <circle cx="76" cy="28" r="1.5" fill="#7B0712" />
+            <circle cx="84" cy="28" r="1.5" fill="#7B0712" />
+            <path d="M76 35 Q80 38 84 35" stroke="#7B0712" stroke-width="2.2" stroke-linecap="round" />
+            <!-- figure body -->
+            <circle cx="44" cy="38" r="10" stroke="#7B0712" stroke-width="3.4" stroke-dasharray="2 2.2" />
+            <circle cx="41" cy="36" r="1.4" fill="#7B0712" />
+            <circle cx="47" cy="36" r="1.4" fill="#7B0712" />
+            <path d="M44 48 L42 68" stroke="#7B0712" stroke-width="3.4" stroke-linecap="round" />
+            <path d="M43 53 L64 42 L72 34" stroke="#7B0712" stroke-width="3.2" stroke-linecap="round" />
+            <path d="M43 57 L68 50 L82 40" stroke="#7B0712" stroke-width="3.2" stroke-linecap="round" />
+            <path d="M42 68 L30 85" stroke="#7B0712" stroke-width="3.2" stroke-linecap="round" />
+            <path d="M42 68 L54 85" stroke="#7B0712" stroke-width="3.2" stroke-linecap="round" />
+          </g>
+        </svg>
+        <span class="guide-label">GRAB</span>
+      </div>
+    </div>
+
+    <!-- Right-Edge Pull Hand (MUST be dragged left past threshold to open drawer) -->
+    <div id="pull-hand-wrap" class="pull-hand-wrap">
+      <!-- Stippled confused doodle (? + PULL?) -->
+      <div id="pull-hint" class="pull-hint boil" aria-hidden="true">
+        <svg viewBox="0 0 112 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <text x="6" y="34" fill="#7B0712" font-family="'Permanent Marker', cursive" font-size="30" transform="rotate(-12 6 34)">?</text>
+          <!-- little curved pull arrow -->
+          <path
+            d="M84 44 C 66 26, 42 28, 22 46"
+            stroke="#7B0712"
+            stroke-width="3.6"
+            stroke-dasharray="4 5"
+            stroke-linecap="round"
+          />
+          <path
+            d="M34 49 L18 49 L23 34"
+            stroke="#7B0712"
+            stroke-width="3.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+          <text x="20" y="76" fill="#7B0712" font-family="'Permanent Marker', cursive" font-size="22" transform="rotate(-5 20 76)">PULL?</text>
+        </svg>
+      </div>
+
+      <!-- Large white cartoon pointing hand anchored to right edge -->
+      <button
+        id="pull-hand-btn"
+        class="pull-hand-btn boil"
+        type="button"
+        aria-label="Drag this hand to the left to open the bio and projects drawer"
+        aria-expanded="false"
+        aria-controls="portfolio-drawer"
+      >
+        <svg class="pull-hand-svg" viewBox="0 0 280 170" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <!-- Arm extending off right edge so pulling never exposes a gap -->
+          <rect x="205" y="54" width="220" height="72" rx="12" fill="#FFFFFF" stroke="#000000" stroke-width="6" />
+          <!-- Hand palm + thumb + curled fingers pointing LEFT -->
+          <path
+            d="M214 54
+               C 192 40, 168 38, 146 44
+               L 140 30
+               C 132 16, 108 20, 108 38
+               L 112 52
+               L 42 52
+               C 16 52, 14 82, 42 82
+               L 106 82
+               C 90 88, 92 106, 110 108
+               C 96 116, 100 132, 118 134
+               C 108 144, 116 156, 134 154
+               C 168 152, 198 142, 214 126
+               Z"
+            fill="#FFFFFF"
+            stroke="#000000"
+            stroke-width="6"
+            stroke-linejoin="round"
+            stroke-linecap="round"
+          />
+          <!-- Finger crease lines -->
+          <path d="M108 82 L148 82" stroke="#000000" stroke-width="5" stroke-linecap="round" />
+          <path d="M112 108 L150 108" stroke="#000000" stroke-width="5" stroke-linecap="round" />
+          <path d="M120 133 L152 132" stroke="#000000" stroke-width="5" stroke-linecap="round" />
+          <!-- Index fingernail -->
+          <path d="M36 60 C 26 60, 26 74, 36 74 L 46 74 L 46 60 Z" fill="#FFFFFF" stroke="#000000" stroke-width="3.6" />
+          <!-- Cuff line -->
+          <path d="M212 50 L212 130" stroke="#000000" stroke-width="6" stroke-linecap="round" />
+          <!-- Motion lines beside finger -->
+          <path d="M12 67 L4 67" stroke="#000000" stroke-width="4" stroke-linecap="round" />
+        </svg>
+      </button>
+    </div>
+  </main>
+
+  <!-- Revealed Dark Drawer Panel (Post-Pull State) -->
+  <div id="drawer-layer" class="drawer-layer" aria-hidden="true">
+    <!-- Left-Side Cartoon Hand holding tilted "X CLOSE" sign on the crimson strip -->
+    <button
+      id="drawer-close-btn"
+      class="drawer-close-btn boil"
+      type="button"
+      aria-label="Close portfolio drawer"
+    >
+      <svg class="close-sign-svg" viewBox="0 0 210 210" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <!-- Stick/pole -->
+        <rect x="86" y="106" width="16" height="82" rx="6" fill="#FFFFFF" stroke="#000000" stroke-width="5.5" transform="rotate(-6 94 147)" />
+        <!-- Tilted white picket sign -->
+        <g transform="rotate(-9 102 68)">
+          <rect x="20" y="28" width="166" height="82" rx="14" fill="#FFFFFF" stroke="#000000" stroke-width="6" />
+          <!-- Hand-drawn X CLOSE text -->
+          <text
+            x="103"
+            y="81"
+            text-anchor="middle"
+            fill="#000000"
+            font-family="'Permanent Marker', cursive"
+            font-size="31"
+            letter-spacing="1"
+          >X CLOSE</text>
+        </g>
+        <!-- Cartoon hand gripping the pole from the bottom-left -->
+        <path
+          d="M28 192
+             L 62 152
+             C 70 142, 86 142, 96 150
+             L 106 146
+             C 118 144, 124 156, 118 164
+             C 128 168, 126 182, 114 186
+             C 120 194, 112 204, 98 202
+             L 56 206
+             Z"
+          fill="#FFFFFF"
+          stroke="#000000"
+          stroke-width="5.5"
+          stroke-linejoin="round"
+          stroke-linecap="round"
+        />
+        <path d="M84 162 L114 160" stroke="#000000" stroke-width="4.5" stroke-linecap="round" />
+        <path d="M82 178 L112 176" stroke="#000000" stroke-width="4.5" stroke-linecap="round" />
+      </svg>
+    </button>
+
+    <!-- Dark Charcoal Rounded Drawer Card (~75% viewport width on desktop) -->
+    <aside
+      id="portfolio-drawer"
+      class="portfolio-drawer"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="bio-heading"
+    >
+      <div class="drawer-inner">
+        <!-- Top Section: Bio + Standing Waving Character Doodle -->
+        <section class="drawer-top">
+          <div class="bio-col">
+            <h2 id="bio-heading" class="bio-heading">
+              SUP, I'M VAIBHAV, MBA (MARKETING) AT SIBM NAGPUR.
+            </h2>
+            <div id="bio-paragraphs" class="bio-paragraphs"></div>
+
+            <div class="bio-links">
+              <div id="social-links" class="social-links"></div>
+              <button
+                id="copy-email-btn"
+                class="drawer-action-link copy-email-btn"
+                type="button"
+                aria-label="Copy email address to clipboard"
+              >
+                <span class="action-tri" aria-hidden="true">▷</span>
+                <span id="copy-email-text" class="scramble-text">VAIBHAV.BHAGAT2028@SIBMNAGPUR.EDU.IN</span>
+                <span id="copied-badge" class="copied-badge" aria-live="polite">COPIED!</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="standing-doodle-col" aria-hidden="true">
+            <svg
+              class="standing-doodle boil"
+              viewBox="0 0 210 350"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <!-- Raised waving arm (gently animated) -->
+              <g class="wave-arm">
+                <path
+                  d="M126 118 C 154 102, 168 72, 174 44"
+                  stroke="#FFFFFF"
+                  stroke-width="6"
+                  stroke-linecap="round"
+                />
+                <!-- Hand -->
+                <path
+                  d="M168 44
+                     C 162 28, 168 18, 176 22
+                     C 182 14, 192 20, 188 30
+                     C 196 28, 200 38, 192 44
+                     L 182 52 Z"
+                  fill="#1A1A1A"
+                  stroke="#FFFFFF"
+                  stroke-width="4.5"
+                  stroke-linejoin="round"
+                />
+              </g>
+
+              <!-- Curly hair silhouette -->
+              <path
+                d="M72 64
+                   C 56 48, 72 24, 92 26
+                   C 102 10, 128 14, 132 30
+                   C 148 28, 156 50, 142 66
+                   C 140 52, 126 42, 108 42
+                   C 90 42, 76 50, 72 64 Z"
+                fill="#FFFFFF"
+                stroke="#FFFFFF"
+                stroke-width="4"
+                stroke-linejoin="round"
+              />
+              <!-- Ears -->
+              <circle cx="71" cy="74" r="9" fill="#1A1A1A" stroke="#FFFFFF" stroke-width="5" />
+              <circle cx="143" cy="74" r="9" fill="#1A1A1A" stroke="#FFFFFF" stroke-width="5" />
+              <!-- Head -->
+              <rect x="74" y="42" width="66" height="62" rx="30" fill="#1A1A1A" stroke="#FFFFFF" stroke-width="5.5" />
+              <!-- Eyes & grinning mouth -->
+              <circle cx="96" cy="70" r="3.6" fill="#FFFFFF" />
+              <circle cx="120" cy="70" r="3.6" fill="#FFFFFF" />
+              <path d="M108 73 L105 82 L111 82" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M94 90 Q108 100 122 89" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" />
+
+              <!-- Neck & Relaxed Torso (tee shirt) -->
+              <path d="M100 104 L100 118 M116 104 L116 118" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" />
+              <path
+                d="M74 124
+                   C 92 116, 124 116, 138 124
+                   L 132 214
+                   C 118 220, 92 220, 74 214
+                   Z"
+                fill="#1A1A1A"
+                stroke="#FFFFFF"
+                stroke-width="5.5"
+                stroke-linejoin="round"
+              />
+              <!-- Left relaxed arm in pocket / hip -->
+              <path
+                d="M76 126 C 48 148, 42 184, 62 206"
+                stroke="#FFFFFF"
+                stroke-width="6"
+                stroke-linecap="round"
+              />
+              <circle cx="66" cy="208" r="8" fill="#1A1A1A" stroke="#FFFFFF" stroke-width="4.5" />
+
+              <!-- Legs -->
+              <path d="M88 218 L78 318" stroke="#FFFFFF" stroke-width="6.5" stroke-linecap="round" />
+              <path d="M118 218 L128 318" stroke="#FFFFFF" stroke-width="6.5" stroke-linecap="round" />
+              <!-- Sneakers -->
+              <path d="M78 318 L52 324 C 46 326, 48 336, 58 336 L 86 334 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" />
+              <path d="M128 318 L154 324 C 160 326, 158 336, 148 336 L 120 334 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" />
+
+              <!-- Motion sparkles near raised hand -->
+              <path d="M150 22 L144 12" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" />
+              <path d="M196 14 L204 6" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" />
+            </svg>
+          </div>
+        </section>
+
+        <!-- Divider -->
+        <div class="drawer-divider" aria-hidden="true"></div>
+
+        <!-- Bottom Section: 2-Column Leader-Line Project List (7 left, 3 right) -->
+        <section class="projects-section" aria-label="Selected projects">
+          <div class="projects-grid">
+            <ul id="projects-col-left" class="projects-col"></ul>
+            <ul id="projects-col-right" class="projects-col"></ul>
+          </div>
+        </section>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Fullscreen Crimson Video / Media Modal Overlay -->
+  <div
+    id="video-modal"
+    class="video-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="video-modal-title"
+    aria-hidden="true"
+  >
+    <div class="video-modal-backdrop" id="video-modal-backdrop"></div>
+
+    <div class="video-stage">
+      <div class="phone-hand-rig" id="phone-hand-rig">
+        <!-- Giant cartoon arm entering from the right behind the tilted phone -->
+        <svg class="modal-hand-arm boil" viewBox="0 0 600 300" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="260" y="96" width="380" height="106" rx="18" fill="#FFFFFF" stroke="#000000" stroke-width="8" />
+          <path d="M268 88 L268 210" stroke="#000000" stroke-width="8" stroke-linecap="round" />
+          <path
+            d="M270 96 C 228 70, 178 72, 150 96 C 128 114, 128 190, 156 206 C 186 224, 232 222, 270 202 Z"
+            fill="#FFFFFF"
+            stroke="#000000"
+            stroke-width="8"
+            stroke-linejoin="round"
+          />
+        </svg>
+
+        <!-- Slightly tilted horizontal smartphone frame -->
+        <div class="phone-frame">
+          <div class="phone-notch" aria-hidden="true"></div>
+          <div class="phone-screen">
+            <video
+              id="modal-video"
+              controls
+              playsinline
+              preload="metadata"
+              aria-label="Project preview video"
+            ></video>
+            <!-- Built-in animated canvas fallback when no external videoUrl is set -->
+            <canvas id="modal-demo-canvas" width="640" height="360" aria-hidden="true"></canvas>
+            <div class="phone-caption">
+              <span id="video-modal-title">PROJECT PREVIEW</span>
+              <span id="video-modal-subtitle"></span>
+            </div>
+          </div>
+          <div class="phone-home-dot" aria-hidden="true"></div>
+        </div>
+
+        <!-- Cartoon thumb & fingers wrapping over right edge of phone -->
+        <svg class="modal-hand-front boil" viewBox="0 0 180 220" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path
+            d="M14 48 C 44 26, 86 30, 88 58 C 90 80, 62 92, 24 88 C 8 86, 4 56, 14 48 Z"
+            fill="#FFFFFF"
+            stroke="#000000"
+            stroke-width="7.5"
+            stroke-linejoin="round"
+          />
+          <path
+            d="M28 116 C 58 106, 98 114, 96 140 C 94 164, 58 166, 26 156 C 12 152, 12 122, 28 116 Z"
+            fill="#FFFFFF"
+            stroke="#000000"
+            stroke-width="7.5"
+            stroke-linejoin="round"
+          />
+          <path
+            d="M36 168 C 64 160, 96 166, 92 188 C 88 206, 56 208, 30 198 C 18 194, 22 172, 36 168 Z"
+            fill="#FFFFFF"
+            stroke="#000000"
+            stroke-width="7.5"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </div>
+
+      <!-- Small circular X close button centered below the phone -->
+      <button
+        id="video-modal-close"
+        class="video-modal-close boil"
+        type="button"
+        aria-label="Close video preview"
+      >
+        <span aria-hidden="true">✕</span>
+      </button>
+    </div>
+  </div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
